@@ -1,0 +1,155 @@
+[build-system]
+requires = ["setuptools>=70.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "digital-shadow-engine"
+version = "0.1.0"
+description = "Production-grade AI Digital Shadow Engine"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+
+authors = [
+    { name = "Mokshda Sharma" }
+]
+
+keywords = [
+    "AI",
+    "LLM",
+    "Digital Shadow",
+    "Knowledge Graph",
+    "Memory",
+    "RAG",
+    "Agents",
+    "Digital Twin",
+    "Prediction",
+    "Simulation"
+]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Developers",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic>=2",
+    "pydantic-settings",
+    "python-dotenv",
+    "loguru",
+    "pyyaml",
+    "orjson",
+    "httpx",
+    "aiofiles",
+    "redis",
+    "sqlalchemy>=2",
+    "asyncpg",
+    "alembic",
+    "neo4j",
+    "qdrant-client",
+    "chromadb",
+    "sentence-transformers",
+    "transformers",
+    "torch",
+    "langchain",
+    "langgraph",
+    "llama-index",
+    "networkx",
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "opencv-python",
+    "pillow",
+    "tqdm",
+    "rich",
+    "typer",
+    "tenacity",
+    "psutil"
+]
+
+[project.optional-dependencies]
+
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "pytest-cov",
+    "black",
+    "isort",
+    "ruff",
+    "mypy",
+    "pre-commit",
+    "coverage"
+]
+
+docs = [
+    "mkdocs",
+    "mkdocs-material"
+]
+
+[tool.black]
+
+line-length = 88
+target-version = ["py312"]
+
+[tool.isort]
+
+profile = "black"
+line_length = 88
+
+[tool.ruff]
+
+line-length = 88
+target-version = "py312"
+
+[tool.pytest.ini_options]
+
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+
+source = ["app", "core", "memory", "knowledge_graph"]
+
+[tool.coverage.report]
+
+show_missing = true
+skip_empty = true
+
+[tool.mypy]
+
+python_version = "3.12"
+ignore_missing_imports = true
+strict = false
+
+[tool.setuptools]
+
+include-package-data = true
+
+[tool.setuptools.packages.find]
+
+include = [
+    "app*",
+    "core*",
+    "configs*",
+    "memory*",
+    "knowledge_graph*",
+    "agents*",
+    "api*",
+    "storage*",
+    "timeline*",
+    "prediction*",
+    "simulation*",
+    "personality*",
+    "multimodal*",
+    "preprocessing*",
+    "ingestion*",
+    "dashboard*",
+    "monitoring*"
+]
